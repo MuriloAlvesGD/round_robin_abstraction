@@ -26,13 +26,13 @@ def getFinalTable(plotList):  # Gera uma tabela final com detalhes dos processos
     wait = 0
     
     for p in plotList:
-        row = [str(p.pid), "0", str(p.duration), str(p.end), str(p.end), str(p.end - p.duration)]
+        row = [p.pid, "0", p.duration, p.end, p.end, p.end - p.duration]
         table.add_row(row)
         response += p.end
         wait += p.end - p.duration
         count += 1
     
     # Cálculo das médias
-    details.add_row([str(response / count), str(wait / count)])
+    details.add_row([round(response / count, 2), round(wait / count, 2)])
     
     return f"{table}\n{details}"
